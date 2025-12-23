@@ -1,12 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TranslateServiceService } from './shared/services/translate-service.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { HeaderComponent } from "./layouts/header/header.component";
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, TranslateModule, HeaderComponent],
+  imports: [RouterOutlet, TranslateModule, HeaderComponent , CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
@@ -22,4 +23,16 @@ export class AppComponent {
     this.selectedLang = lang;
     this.translaservice.useLanguage(lang);
   }
+
+    showScrollButton = false;
+  scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    this.showScrollButton = window.pageYOffset > 200;
+  }
+
+
 }

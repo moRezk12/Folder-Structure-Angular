@@ -3,13 +3,26 @@ fsafsdfdf
 <router-outlet></router-outlet>
 
 
+@if(showScrollButton){
+  <button id="scrollToTopButton"
+    class=" animate-bounce fixed bottom-16 right-12 z-[9999999999]  bg-[#0078C7]  font-bold w-[40px] h-[40px] rounded-full"
+    (click)="scrollToTop()">
+    <i class="fas fa-arrow-up text-[#FFFFFF] "></i>
+  </button>
+
+}
+
+
 <h1 class="text-3xl font-bold underline text-red-600 text-center   ">
   {{ 'Helo' | translate }} world!
 </h1>
 
-<button (click)="switchLanguage('ar')" >
+<button (click)="switchLanguage('ar')" class="lang-btn">
+  <i class="fa-solid fa-flag"></i>
   AR
 </button>
-<button (click)="switchLanguage('en')" >
+
+<button (click)="switchLanguage('en')" class="lang-btn">
+  <i class="fa-solid fa-flag-usa"></i>
   EN
 </button>
